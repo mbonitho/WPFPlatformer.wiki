@@ -1,4 +1,149 @@
-Welcome to the WPFPlatformer wiki!
+Public Module Sprite
+
+    Public Class MovingRectangle
+        Public Property Rectangle As Rectangle
+        Public Property DirectionRight As Boolean
+    End Class
+
+End Module
+
+Module Constants
+    Public Const WindowsHeight = 325
+    Public Const WindowsWidth = 512
+    Public Const Gravity = 4
+
+    Public Const HorizontalSpeedRunning = 24
+    Public Const HorizontalSpeedWalking = 8
+    Public Const HorinzontalEnemySpeed = 2
+
+    Public Const MaxNbBullets = 5
+    Public Const BulletSpeed = 14
+    Public Const IntervalShootingMs = 200
+
+    Public Const MaxLife = 3
+
+    Public Const EnemyHeight = 20
+    Public Const EnemyWidth = 15
+    Public Const FloorHeight = 15
+End Module
+
+Public Class Level
+    Public Property EnemyList As List(Of MovingRectangle)
+    Public Property FloorList As List(Of Rectangle)
+End Class
+
+Module Levels
+    Private _listLevels As List(Of Level)
+
+    Public Property LevelsList As List(Of Level)
+        Get
+            If _listLevels Is Nothing Then
+                _listLevels = New List(Of Level) From { _
+                    New Level() With { _
+                        .EnemyList = New List(Of MovingRectangle) From { _
+                            New MovingRectangle With { _
+                                .Rectangle = New Rectangle With { _
+                                            .Margin = New Thickness With {.Top = 290, .Left = 220},
+                                            .HorizontalAlignment = HorizontalAlignment.Left,
+                                            .VerticalAlignment = VerticalAlignment.Top,
+                                            .Fill = New SolidColorBrush(System.Windows.Media.Colors.DarkCyan),
+                                            .Width = EnemyWidth,
+                                            .Height = EnemyHeight
+                                        },
+                                .DirectionRight = True},
+                            New MovingRectangle With { _
+                                .Rectangle = New Rectangle With { _
+                                            .Margin = New Thickness With {.Top = 290, .Left = 420},
+                                            .HorizontalAlignment = HorizontalAlignment.Left,
+                                            .VerticalAlignment = VerticalAlignment.Top,
+                                            .Fill = New SolidColorBrush(System.Windows.Media.Colors.DarkCyan),
+                                            .Width = EnemyWidth,
+                                            .Height = EnemyHeight},
+                                .DirectionRight = True},
+                            New MovingRectangle With { _
+                                .Rectangle = New Rectangle With { _
+                                            .Margin = New Thickness With {.Top = 230, .Left = 250},
+                                            .HorizontalAlignment = HorizontalAlignment.Left,
+                                            .VerticalAlignment = VerticalAlignment.Top,
+                                            .Fill = New SolidColorBrush(System.Windows.Media.Colors.DarkCyan),
+                                            .Width = EnemyWidth,
+                                            .Height = EnemyHeight},
+                                .DirectionRight = True}},
+                        .FloorList = New List(Of Rectangle) From { _
+                            New Rectangle With { _
+                                .Margin = New Thickness With {.Top = 310, .Left = 0},
+                                .HorizontalAlignment = HorizontalAlignment.Left,
+                                .VerticalAlignment = VerticalAlignment.Top,
+                                .Fill = New SolidColorBrush(System.Windows.Media.Colors.Firebrick),
+                                .Width = WindowsWidth,
+                                .Height = FloorHeight
+                                },
+                            New Rectangle With { _
+                                .Margin = New Thickness With {.Top = 250, .Left = 200},
+                                .HorizontalAlignment = HorizontalAlignment.Left,
+                                .VerticalAlignment = VerticalAlignment.Top,
+                                .Fill = New SolidColorBrush(System.Windows.Media.Colors.Bisque),
+                                .Width = 100,
+                                .Height = FloorHeight
+                        }}},
+                     New Level() With { _
+                        .EnemyList = New List(Of MovingRectangle) From { _
+                            New MovingRectangle With { _
+                                .Rectangle = New Rectangle With { _
+                                            .Margin = New Thickness With {.Top = 290, .Left = 220},
+                                            .HorizontalAlignment = HorizontalAlignment.Left,
+                                            .VerticalAlignment = VerticalAlignment.Top,
+                                            .Fill = New SolidColorBrush(System.Windows.Media.Colors.DarkCyan),
+                                            .Width = EnemyWidth,
+                                            .Height = EnemyHeight
+                                        },
+                                .DirectionRight = True},
+                            New MovingRectangle With { _
+                                .Rectangle = New Rectangle With { _
+                                            .Margin = New Thickness With {.Top = 290, .Left = 420},
+                                            .HorizontalAlignment = HorizontalAlignment.Left,
+                                            .VerticalAlignment = VerticalAlignment.Top,
+                                            .Fill = New SolidColorBrush(System.Windows.Media.Colors.DarkCyan),
+                                            .Width = EnemyWidth,
+                                            .Height = EnemyHeight},
+                                .DirectionRight = True},
+                            New MovingRectangle With { _
+                                .Rectangle = New Rectangle With { _
+                                            .Margin = New Thickness With {.Top = 230, .Left = 250},
+                                            .HorizontalAlignment = HorizontalAlignment.Left,
+                                            .VerticalAlignment = VerticalAlignment.Top,
+                                            .Fill = New SolidColorBrush(System.Windows.Media.Colors.DarkCyan),
+                                            .Width = EnemyWidth,
+                                            .Height = EnemyHeight},
+                                .DirectionRight = True}},
+                        .FloorList = New List(Of Rectangle) From { _
+                            New Rectangle With { _
+                                .Margin = New Thickness With {.Top = 310, .Left = 0},
+                                .HorizontalAlignment = HorizontalAlignment.Left,
+                                .VerticalAlignment = VerticalAlignment.Top,
+                                .Fill = New SolidColorBrush(System.Windows.Media.Colors.Firebrick),
+                                .Width = WindowsWidth,
+                                .Height = FloorHeight
+                                },
+                            New Rectangle With { _
+                                .Margin = New Thickness With {.Top = 250, .Left = 200},
+                                .HorizontalAlignment = HorizontalAlignment.Left,
+                                .VerticalAlignment = VerticalAlignment.Top,
+                                .Fill = New SolidColorBrush(System.Windows.Media.Colors.Bisque),
+                                .Width = 100,
+                                .Height = FloorHeight
+                        }}}}
+
+            End If
+
+            Return _listLevels
+        End Get
+        Set(value As List(Of Level))
+            _listLevels = value
+        End Set
+    End Property
+
+End Module
 
 Module Input
 
@@ -23,8 +168,7 @@ Module Input
 
 End Module
 
-
-Module Collision
+Public Module Collision
     Public Function Collide(rect1 As Rectangle, rect2 As Rectangle) As Boolean
 
         Return rect1.Margin.Left < rect2.Margin.Left + rect2.Width AndAlso _
@@ -102,19 +246,13 @@ Imports System.Text
 
 Class MainWindow
 
-    Private Const WindowsHeight = 325
-    Private Const WindowsWidth = 768
-    Private Const HorizontalSpeedRunning = 5
-    Private Const HorizontalSpeedWalking = 2
-    Private Const BulletSpeed = 10
-    Private Const MaxLife = 3
-
     Private rng As Random
 
-    Private Const debugMode = True
+    Private Const debugMode = False
 
-    Private gravity As Integer
     Private myTimer As DispatcherTimer
+
+    Private currentLevelIndex As Integer
 
     Private horizontalForce As Integer
     Private verticalForce As Integer
@@ -126,10 +264,11 @@ Class MainWindow
     Private lastTimeHit As DateTime
 
     Private currentLife As Byte
+    Private levelFinished As Boolean
 
     Private FloorList As List(Of Rectangle)
-    Private BulletList As List(Of Bullet)
-    Private EnemyList As List(Of Shape)
+    Private BulletList As List(Of MovingRectangle)
+    Private EnemyList As List(Of MovingRectangle)
 
     Private lblDebug As Label
 
@@ -172,25 +311,30 @@ Class MainWindow
     Public Sub New()
         InitializeComponent()
 
-        gravity = 8
         verticalForce = 0
 
         'rng = New Random(CInt(DateTime.Now.Ticks))
 
         facingRight = True
+        levelFinished = False
+
 
         currentLife = MaxLife
         lastTimeHit = DateTime.Now
 
         'initialize floor
-        FloorList = New List(Of Rectangle) From {floor1, floor2, floor3, floor4}
+        FloorList = New List(Of Rectangle)
 
         'initialize enemies
-        EnemyList = New List(Of Shape) From {enemy1}
+        EnemyList = New List(Of MovingRectangle)
 
         'bullets
-        BulletList = New List(Of Bullet)
+        BulletList = New List(Of MovingRectangle)
         lastTimeShot = DateTime.Now
+
+        'load level
+        currentLevelIndex = 0
+        LoadLevel(LevelsList(currentLevelIndex))
 
         'timer
         myTimer = New DispatcherTimer()
@@ -206,12 +350,39 @@ Class MainWindow
 
     End Sub
 
+    Private Sub LoadLevel(lvl As Level)
+
+        levelFinished = False
+
+        For Each enm As MovingRectangle In EnemyList
+            MainGrid.Children.Remove(enm.Rectangle)
+        Next
+        EnemyList.Clear()
+
+        For Each fl As Rectangle In FloorList
+            MainGrid.Children.Remove(fl)
+        Next
+        FloorList.Clear()
+
+        MoveRectTo(heroRect, 20, 20)
+
+        For Each fl As Rectangle In lvl.FloorList
+            AddFloor(fl.Margin.Left, fl.Margin.Top, fl.Width, fl.Height, fl.Fill)
+        Next
+
+        For Each enm As MovingRectangle In lvl.EnemyList
+            AddEnemy(enm.Rectangle.Margin.Left, enm.Rectangle.Margin.Top, enm.Rectangle.Width, enm.Rectangle.Height, enm.DirectionRight, enm.Rectangle.Fill)
+        Next
+
+        lblCurrLv.Content = String.Format("Level {0}", currentLevelIndex + 1)
+    End Sub
+
     Private Sub AddBullet()
-        If BulletList.Count > 2 Then
+        If BulletList.Count > MaxNbBullets - 1 Then
             Exit Sub
         End If
 
-        If lastTimeShot.AddSeconds(0.3) > DateTime.Now Then
+        If lastTimeShot.AddMilliseconds(IntervalShootingMs) > DateTime.Now Then
             Exit Sub
         End If
 
@@ -225,37 +396,43 @@ Class MainWindow
             .VerticalAlignment = Windows.VerticalAlignment.Top,
             .Fill = New SolidColorBrush(System.Windows.Media.Colors.Black)}
 
-        Dim bullet As New Bullet With {.DirectionRight = facingRight, .Rectangle = rect}
+        Dim bullet As New MovingRectangle With {.DirectionRight = facingRight, .Rectangle = rect}
 
         BulletList.Add(bullet)
         MainGrid.Children.Add(rect)
     End Sub
 
-    Private Sub AddEnemy(x As Integer, y As Integer)
+    Private Sub AddEnemy(x As Integer, y As Integer, width As Integer, height As Integer, directionRight As Boolean, brush As SolidColorBrush)
 
-        Dim enemy As New Rectangle With {
+        Dim enemyRect As New Rectangle With {
+            .Name = "Enemy" & EnemyList.Count,
             .Margin = New Thickness With {.Top = y, .Left = x},
-            .Height = 35,
-            .Width = 35,
+            .Height = height,
+            .Width = width,
             .HorizontalAlignment = Windows.HorizontalAlignment.Left,
             .VerticalAlignment = Windows.VerticalAlignment.Top,
-            .Fill = New SolidColorBrush(System.Windows.Media.Colors.DarkCyan)}
+            .Fill = brush}
+
+        Dim enemy As New MovingRectangle With {
+            .Rectangle = enemyRect,
+            .DirectionRight = directionRight
+            }
 
         EnemyList.Add(enemy)
-        MainGrid.Children.Add(enemy)
+        MainGrid.Children.Add(enemyRect)
     End Sub
 
-    Private Sub AddFloor(x As Integer, y As Integer)
+    Private Sub AddFloor(x As Integer, y As Integer, width As Integer, height As Integer, brush As SolidColorBrush)
 
         Dim floor As New Rectangle With {
             .Margin = New Thickness With {.Top = y, .Left = x},
-            .Height = 35,
-            .Width = 35,
+            .Height = height,
+            .Width = width,
             .HorizontalAlignment = Windows.HorizontalAlignment.Left,
             .VerticalAlignment = Windows.VerticalAlignment.Top,
-            .Fill = New SolidColorBrush(System.Windows.Media.Colors.Bisque)}
+            .Fill = brush}
 
-        EnemyList.Add(floor)
+        FloorList.Add(floor)
         MainGrid.Children.Add(floor)
     End Sub
 
@@ -288,8 +465,8 @@ Class MainWindow
         '''''''''''''''''
         If verticalForce > 0 Then
             'is jumping, no gravity
-            verticalForce = Math.Max(0, verticalForce - gravity)
-            newHeroY = Math.Max(heroY - gravity, 0)
+            verticalForce = Math.Max(0, verticalForce - Gravity)
+            newHeroY = Math.Max(heroY - horizontalSpeed, 0) 'formerly - gravity
 
             'Dim tmpRect As New Rectangle() With {.Margin = New Thickness With {.Top = newHeroY, .Left = heroRect.Margin.Left}}
 
@@ -303,7 +480,7 @@ Class MainWindow
         Else
             'gravity, but only if not grounded
             If Not heroGrounded Then
-                newHeroY = Math.Min(heroY + gravity, WindowsHeight - heroRect.Height)
+                newHeroY = Math.Min(heroY + horizontalSpeed, WindowsHeight - heroRect.Height) 'formerly + gravity
 
                 For Each floor As Rectangle In FloorList
                     If CollideFromTop(heroRect, floor) Then
@@ -346,8 +523,8 @@ Class MainWindow
         '''''''''''''''''
         'collision with enemy
         '''''''''''''''''
-        For Each enemy As Shape In EnemyList
-            If Collide(heroRect, enemy) AndAlso lastTimeHit.AddSeconds(1) < DateTime.Now Then
+        For Each enemy As MovingRectangle In EnemyList
+            If Collide(heroRect, enemy.Rectangle) AndAlso lastTimeHit.AddSeconds(1) < DateTime.Now Then
                 currentLife = Math.Max(currentLife - 1, 0)
                 lastTimeHit = DateTime.Now
             End If
@@ -356,31 +533,71 @@ Class MainWindow
         '''''''''''''''''
         'move bullets
         '''''''''''''''''
-        For Each bullet As Bullet In BulletList
+        Dim bulletListCopy = BulletList.ToArray()
+        Dim enemyArray = EnemyList.ToArray()
+
+        For Each bullet As MovingRectangle In bulletListCopy
+            'move
             Dim spd = If(bullet.DirectionRight, BulletSpeed, BulletSpeed * -1)
             MoveRectRelativeTo(bullet.Rectangle, spd, 0)
 
             'check collision with enemy
-            Dim enemyArray() As Rectangle = New Rectangle(EnemyList.Count - 1) {}
-            EnemyList.CopyTo(enemyArray)
+            For Each enemy As MovingRectangle In enemyArray
+                If Collide(bullet.Rectangle, enemy.Rectangle) Then
 
-            For Each enemy As Rectangle In enemyArray
-                If Collide(bullet.Rectangle, enemy) Then
                     EnemyList.Remove(enemy)
-                    MainGrid.Children.Remove(enemy)
+                    MainGrid.Children.Remove(enemy.Rectangle)
+                    enemy = Nothing
+
+                    BulletList.Remove(bullet)
+                    MainGrid.Children.Remove(bullet.Rectangle)
+                    bullet = Nothing
+                    Exit For
                 End If
             Next
-
         Next
 
         '''''''''''''''''
         'remove bullets
         '''''''''''''''''
         Dim bulletsToRemove = BulletList.Where(Function(x) x.Rectangle.Margin.Left > WindowsWidth + 10 OrElse x.Rectangle.Margin.Left < -10).ToList()
-        For Each bullet As Bullet In bulletsToRemove
+        For Each bullet As MovingRectangle In bulletsToRemove
             BulletList.Remove(bullet)
             MainGrid.Children.Remove(bullet.Rectangle)
             bullet = Nothing
+        Next
+
+        '''''''''''''''''
+        'move enemies
+        '''''''''''''''''
+        For Each enm As MovingRectangle In EnemyList
+            Dim speed As Integer = If(enm.DirectionRight, HorinzontalEnemySpeed, HorinzontalEnemySpeed * -1)
+            Dim newEnemyX As Integer = enm.Rectangle.Margin.Left + speed
+
+            'stay within boundaries
+            If newEnemyX < 0 Then
+                newEnemyX = 0
+                enm.DirectionRight = Not enm.DirectionRight
+            End If
+            If newEnemyX > WindowsWidth Then
+                newEnemyX = WindowsWidth
+                enm.DirectionRight = Not enm.DirectionRight
+            End If
+
+            'turn back if touches edge of the platform
+            Dim floor As Rectangle = FloorList.FirstOrDefault(Function(x) CollideFromTop(x, enm.Rectangle))
+
+            If newEnemyX < floor.Margin.Left Then
+                newEnemyX = floor.Margin.Left
+                enm.DirectionRight = Not enm.DirectionRight
+            End If
+            If newEnemyX > floor.Margin.Left + floor.Width Then
+                newEnemyX = floor.Margin.Left + floor.Width
+                enm.DirectionRight = Not enm.DirectionRight
+            End If
+
+
+            MoveRectTo(enm.Rectangle, newEnemyX, enm.Rectangle.Margin.Top)
         Next
 
         '''''''''''''''''
@@ -398,6 +615,25 @@ Class MainWindow
             life1.Visibility = Windows.Visibility.Hidden
         End If
 
+        ''''''''''''''''
+        'Check defeat conditions
+        ''''''''''''''''
+
+
+        ''''''''''''''''
+        'Check victory conditions
+        ''''''''''''''''
+        If Not EnemyList.Any AndAlso Not levelFinished Then
+            currentLevelIndex += 1
+            levelFinished = True
+            If currentLevelIndex < LevelsList.Count Then
+                'load next level
+                LoadLevel(LevelsList(currentLevelIndex))
+            Else
+                MsgBox("Congratulations!")
+            End If
+        End If
+
         'move hero
         MoveRectTo(heroRect, newHeroX, newHeroY)
 
@@ -413,7 +649,7 @@ Class MainWindow
         If kp.Contains(Key.Z) Then
             If heroGrounded Then
                 'verticalForce = Math.Min(verticalForce + gravity * 7, gravity * 20)
-                verticalForce = gravity * 20
+                verticalForce = Gravity * 10
             End If
         End If
 
@@ -436,6 +672,11 @@ Class MainWindow
             horizontalForce = -horizontalSpeed * 2
         End If
 
+        'reset
+        If kp.Contains(Key.R) Then
+            currentLevelIndex = 0
+            LoadLevel(LevelsList(currentLevelIndex))
+        End If
     End Sub
 
     Public Sub MoveRectTo(rect As Rectangle, x As Integer, y As Integer)
@@ -463,3 +704,19 @@ Class MainWindow
 
 End Class
 
+<Window x:Name="MainWindow1" x:Class="MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="MainWindow" Height="350" Width="512" ResizeMode="NoResize"
+        Background="CornflowerBlue" >
+    <Grid x:Name="MainGrid">
+        <Rectangle x:Name="heroRect" Fill="Coral" HorizontalAlignment="Left" Height="20" Margin="10,238,0,0" VerticalAlignment="Top" Width="15"/>
+
+        <Rectangle x:Name="life3" Fill="red" HorizontalAlignment="left" Height="20" Margin="96,3,0,0" Stroke="Black" VerticalAlignment="Top" Width="20"/>
+        <Rectangle x:Name="life2" Fill="red" HorizontalAlignment="left" Height="20" Margin="71,3,0,0" Stroke="Black" VerticalAlignment="Top" Width="20"/>
+        <Rectangle x:Name="life1" Fill="red" HorizontalAlignment="left" Height="20" Margin="46,3,0,0" Stroke="Black" VerticalAlignment="Top" Width="20"/>
+
+        <Label Content="Life" HorizontalAlignment="Left" Margin="-2,-4,0,0" VerticalAlignment="Top" FontFamily="Consolas" FontWeight="ExtraBold" FontSize="18"/>
+        <Label x:Name="lblCurrLv" Content="Level 1" HorizontalAlignment="Right" Margin="-2,-4,0,0" VerticalAlignment="Top" FontFamily="Consolas" FontWeight="ExtraBold" FontSize="18"/>
+    </Grid>
+</Window>
